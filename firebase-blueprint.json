@@ -1,0 +1,414 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated player's career stats, avatar customization, equipped gear, and tournament progress.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Player's display name shown on pitch and leaderboards."
+        },
+        "countryCode": {
+          "type": "string",
+          "description": "Selected national team ISO code (e.g. AR, FR, BR)."
+        },
+        "favoritePlayerId": {
+          "type": "string",
+          "description": "ID of selected star footballer."
+        },
+        "avatarSkinTone": {
+          "type": "string",
+          "description": "Skin tone hex/preset identifier for 3D player avatar."
+        },
+        "avatarHairStyle": {
+          "type": "string",
+          "description": "Hairstyle identifier for 3D player avatar."
+        },
+        "avatarHairColor": {
+          "type": "string",
+          "description": "Hair color preset identifier."
+        },
+        "jerseyNumber": {
+          "type": "integer",
+          "description": "Squad jersey number (1-99)."
+        },
+        "selectedKitId": {
+          "type": "string",
+          "description": "Equipped jersey kit ID."
+        },
+        "selectedBootId": {
+          "type": "string",
+          "description": "Equipped football boots ID."
+        },
+        "selectedBallId": {
+          "type": "string",
+          "description": "Equipped custom match ball ID."
+        },
+        "selectedStadiumId": {
+          "type": "string",
+          "description": "Equipped home stadium ID."
+        },
+        "coins": {
+          "type": "integer",
+          "description": "In-game stadium credits earned from matches and tournaments."
+        },
+        "trophies": {
+          "type": "integer",
+          "description": "Total championship trophies won."
+        },
+        "totalGoals": {
+          "type": "integer",
+          "description": "Lifetime penalty goals scored."
+        },
+        "totalSaves": {
+          "type": "integer",
+          "description": "Lifetime penalty saves made as goalkeeper."
+        },
+        "matchesPlayed": {
+          "type": "integer",
+          "description": "Total completed matches."
+        },
+        "matchesWon": {
+          "type": "integer",
+          "description": "Total matches won."
+        },
+        "rating": {
+          "type": "integer",
+          "description": "Skill rating for global leaderboard ranking."
+        },
+        "unlockedItems": {
+          "type": "array",
+          "description": "List of unlocked kits, boots, balls, and stadiums (max 100)."
+        },
+        "worldCupBestStage": {
+          "type": "integer",
+          "description": "Highest World Cup tournament stage reached (0-4)."
+        },
+        "uclBestStage": {
+          "type": "integer",
+          "description": "Highest Champions League tournament stage reached (0-4)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was last updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "countryCode",
+        "favoritePlayerId",
+        "avatarSkinTone",
+        "avatarHairStyle",
+        "avatarHairColor",
+        "jerseyNumber",
+        "selectedKitId",
+        "selectedBootId",
+        "selectedBallId",
+        "selectedStadiumId",
+        "coins",
+        "trophies",
+        "totalGoals",
+        "totalSaves",
+        "matchesPlayed",
+        "matchesWon",
+        "rating",
+        "unlockedItems",
+        "worldCupBestStage",
+        "uclBestStage",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public competitive ranking record for a player (no PII).",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "seasonId": {
+          "type": "string",
+          "description": "Competitive season key (global_s1)."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Player's public nickname."
+        },
+        "countryCode": {
+          "type": "string",
+          "description": "Represented country code."
+        },
+        "favoritePlayerId": {
+          "type": "string",
+          "description": "Featured star player ID."
+        },
+        "selectedKitId": {
+          "type": "string",
+          "description": "Equipped kit ID for badge display."
+        },
+        "rating": {
+          "type": "integer",
+          "description": "Skill rating."
+        },
+        "trophies": {
+          "type": "integer",
+          "description": "Tournament trophies won."
+        },
+        "totalGoals": {
+          "type": "integer",
+          "description": "Lifetime goals scored."
+        },
+        "totalSaves": {
+          "type": "integer",
+          "description": "Lifetime goalkeeper saves."
+        },
+        "matchesWon": {
+          "type": "integer",
+          "description": "Matches won."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest update."
+        }
+      },
+      "required": [
+        "userId",
+        "seasonId",
+        "displayName",
+        "countryCode",
+        "favoritePlayerId",
+        "selectedKitId",
+        "rating",
+        "trophies",
+        "totalGoals",
+        "totalSaves",
+        "matchesWon",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MatchRoom": {
+      "title": "MatchRoom",
+      "description": "Real-time multiplayer penalty shootout duel room.",
+      "type": "object",
+      "properties": {
+        "roomCode": {
+          "type": "string",
+          "description": "Short human-shareable room code."
+        },
+        "hostUid": {
+          "type": "string",
+          "description": "Firebase Auth UID of match creator."
+        },
+        "hostName": {
+          "type": "string",
+          "description": "Host display name."
+        },
+        "hostCountry": {
+          "type": "string",
+          "description": "Host nation code."
+        },
+        "hostKitId": {
+          "type": "string",
+          "description": "Host kit ID."
+        },
+        "hostBootId": {
+          "type": "string",
+          "description": "Host boots ID."
+        },
+        "hostPlayerId": {
+          "type": "string",
+          "description": "Host star player ID."
+        },
+        "guestUid": {
+          "type": "string",
+          "description": "Opponent Firebase Auth UID or empty while waiting."
+        },
+        "guestName": {
+          "type": "string",
+          "description": "Opponent display name."
+        },
+        "guestCountry": {
+          "type": "string",
+          "description": "Opponent nation code."
+        },
+        "guestKitId": {
+          "type": "string",
+          "description": "Opponent kit ID."
+        },
+        "guestBootId": {
+          "type": "string",
+          "description": "Opponent boots ID."
+        },
+        "guestPlayerId": {
+          "type": "string",
+          "description": "Opponent star player ID."
+        },
+        "participantUids": {
+          "type": "array",
+          "description": "Array of 1 or 2 UIDs participating in this match."
+        },
+        "stadiumId": {
+          "type": "string",
+          "description": "Match stadium ID."
+        },
+        "ballId": {
+          "type": "string",
+          "description": "Match ball ID."
+        },
+        "openLobby": {
+          "type": "boolean",
+          "description": "Whether listed in public matchmaking lobby."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["WAITING", "ACTIVE", "FINISHED"],
+          "description": "Match lifecycle status."
+        },
+        "roundNumber": {
+          "type": "integer",
+          "description": "Current penalty round (1-15)."
+        },
+        "turnPhase": {
+          "type": "string",
+          "enum": ["SHOOTER_AIM", "KEEPER_DIVE", "RESOLVE", "FINISHED"],
+          "description": "Turn phase within current penalty kick."
+        },
+        "currentShooterUid": {
+          "type": "string",
+          "description": "UID of the player currently taking the penalty."
+        },
+        "hostScore": {
+          "type": "integer",
+          "description": "Host penalty goals."
+        },
+        "guestScore": {
+          "type": "integer",
+          "description": "Guest penalty goals."
+        },
+        "hostKicks": {
+          "type": "integer",
+          "description": "Host kicks taken."
+        },
+        "guestKicks": {
+          "type": "integer",
+          "description": "Guest kicks taken."
+        },
+        "lastShotTargetX": {
+          "type": "number",
+          "description": "Normalized horizontal target in goal (-1.5..1.5)."
+        },
+        "lastShotTargetY": {
+          "type": "number",
+          "description": "Normalized vertical target in goal (0.0..1.5)."
+        },
+        "lastShotCurve": {
+          "type": "number",
+          "description": "Spin/curve factor (-1.0..1.0)."
+        },
+        "lastShotPower": {
+          "type": "number",
+          "description": "Kick power multiplier (0.0..1.5)."
+        },
+        "lastKeeperDiveX": {
+          "type": "number",
+          "description": "Keeper dive horizontal reach (-1.5..1.5)."
+        },
+        "lastKeeperDiveY": {
+          "type": "number",
+          "description": "Keeper dive vertical reach (0.0..1.5)."
+        },
+        "lastOutcome": {
+          "type": "string",
+          "enum": ["NONE", "GOAL", "SAVED", "MISS"],
+          "description": "Outcome of latest penalty kick."
+        },
+        "winnerUid": {
+          "type": "string",
+          "description": "UID of match winner once finished."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of room creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest turn."
+        }
+      },
+      "required": [
+        "roomCode",
+        "hostUid",
+        "hostName",
+        "hostCountry",
+        "hostKitId",
+        "hostBootId",
+        "hostPlayerId",
+        "guestUid",
+        "guestName",
+        "guestCountry",
+        "guestKitId",
+        "guestBootId",
+        "guestPlayerId",
+        "participantUids",
+        "stadiumId",
+        "ballId",
+        "openLobby",
+        "status",
+        "roundNumber",
+        "turnPhase",
+        "currentShooterUid",
+        "hostScore",
+        "guestScore",
+        "hostKicks",
+        "guestKicks",
+        "lastShotTargetX",
+        "lastShotTargetY",
+        "lastShotCurve",
+        "lastShotPower",
+        "lastKeeperDiveX",
+        "lastKeeperDiveY",
+        "lastOutcome",
+        "winnerUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Owner-only user career profile, avatar, and unlocked customization items."
+    },
+    "/leaderboard/{entryId}": {
+      "schema": "LeaderboardEntry",
+      "description": "Public competitive leaderboard entries, writable only by the matching userId."
+    },
+    "/matches/{matchId}": {
+      "schema": "MatchRoom",
+      "description": "Multiplayer penalty shootout match rooms shared between host and guest."
+    }
+  }
+}

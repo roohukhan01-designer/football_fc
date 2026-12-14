@@ -1,0 +1,6 @@
+{
+  "name": "Penalty Pro",
+  "description": "3D penalty shootout football game with realistic ball physics, multiplayer duels, global leaderboards, World Cup & Champions League tournaments, national & club stars, and stadium/kit/ball/boot customization.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

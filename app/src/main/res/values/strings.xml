@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">Penalty Pro</string>
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="sign_out">Sign Out</string>
+    <string name="nav_home">Pitch</string>
+    <string name="nav_tournaments">Cups</string>
+    <string name="nav_multiplayer">Online</string>
+    <string name="nav_locker">Locker</string>
+    <string name="nav_leaderboard">Ranks</string>
+    <string name="kick_off">Kick Off</string>
+    <string name="quick_shootout">Quick Shootout</string>
+    <string name="physics_lab">Free Kick Lab</string>
+    <string name="create_public_room">Host Public Duel</string>
+    <string name="create_private_room">Host Private Room</string>
+    <string name="join_by_code">Join Room Code</string>
+    <string name="save_changes">Save Loadout</string>
+</resources>
